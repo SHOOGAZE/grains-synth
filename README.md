@@ -8,37 +8,23 @@ Load or record a sound, then play it as a cloud of tiny grains: freeze it, move 
 
 ## Screenshots
 
-Phone upright: GRAIN, TONE, MOD and PLAY tabs, SEQ, the SAMPLE tab, the finger-controlled region editor and the step-by-step tutorial.
+Black-and-white look shared with the family: raised keys, a dot-matrix sample view, milky white for what is lit or playing. Phone upright, phone sideways, and a tablet in both orientations (on tablets the TONE knobs sit under GRAIN, so the whole voice is one screen).
 
 <p>
   <img src="screenshots/grain.png" width="24%" alt="Grain: dot-matrix sample view and grain knobs">
   <img src="screenshots/tone.png" width="24%" alt="Tone: scan, filter, echo and space">
-  <img src="screenshots/mod.png" width="24%" alt="Mod: two LFOs with targets">
   <img src="screenshots/play.png" width="24%" alt="Play: touch surface and snapshots">
-</p>
-
-<p>
-  <img src="screenshots/seq.png" width="24%" alt="Seq: scale, arpeggiator and 16-step sequencer">
   <img src="screenshots/sample.png" width="24%" alt="Sample: source, grab and demo sounds">
-  <img src="screenshots/edit.png" width="24%" alt="Sample: finger-controlled region editor">
-  <img src="screenshots/tutorial.png" width="24%" alt="Step-by-step tutorial">
+</p>
+<p>
+  <img src="screenshots/landscape.png" width="49%" alt="Phone held sideways">
+  <img src="screenshots/tablet-landscape.png" width="49%" alt="Tablet, landscape">
+</p>
+<p>
+  <img src="screenshots/tablet-portrait.png" width="40%" alt="Tablet, portrait">
 </p>
 
-Phone held sideways and a tablet: the tabs move to a side rail, the keys stay under the sample. On tablets and desktops the TONE knobs sit under GRAIN, so the whole voice is one screen.
-
-<p>
-  <img src="screenshots/landscape.png" width="49%" alt="Landscape: Grain">
-  <img src="screenshots/landscape-play.png" width="49%" alt="Landscape: Play">
-</p>
-<p>
-  <img src="screenshots/landscape-mod.png" width="49%" alt="Landscape: Mod">
-  <img src="screenshots/landscape-seq.png" width="49%" alt="Landscape: Seq">
-</p>
-<p>
-  <img src="screenshots/landscape-edit.png" width="49%" alt="Landscape: Sample editor">
-  <img src="screenshots/tablet.png" width="24%" alt="Tablet, portrait">
-  <img src="screenshots/menu.png" width="24%" alt="The ≡ menu: MIDI, language, display, interface">
-</p>
+Tap the BPM number to type a tempo.
 
 ## Features
 

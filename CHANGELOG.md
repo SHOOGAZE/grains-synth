@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Family skin (black and white): raised keys, recessed cards, dot-matrix glass, milky keyboard; the buttons, snapshots and menus share one key language.
+- Tap the TEMPO value to type a tempo (the dial still drags; double-tap the dial resets).
+- One backdrop behind the whole page.
 - Unified OLED panel (caption, dot-matrix name with Cyrillic, scope) shared by GRAINS, ELEPHANT and BEHEMOTH.
 
 ## 1.1.0 (2026-11-13)

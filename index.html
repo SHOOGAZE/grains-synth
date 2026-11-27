@@ -416,6 +416,29 @@ body.simple nav#tabs{grid-template-columns:repeat(3,1fr)}
 .oled .dotcv{align-self:flex-start}
 @media(min-width:820px){.oled{height:64px;padding:0 14px}.oled canvas{width:140px;height:44px}}
 @media(orientation:landscape) and (max-height:540px){.oled{height:46px}.oled canvas{width:96px;height:32px}}
+/* Family skin (black and white): raised keys, recessed cards, dot-matrix glass.
+   Cheap to paint on a phone: no blurred shadows on repeated controls, no filters, no glow blur, no overlay layers. */
+/* one backdrop for the whole page, so nothing shows as a frame around the app */
+html{background:#0b0b0d}
+body{background:linear-gradient(#141417,#0b0b0d 360px) no-repeat #0b0b0d}
+#app{background:none}
+.hbtn,.pill,.pnav,.chip,.stepper{border-color:transparent;border-radius:7px;background:linear-gradient(#222227,#151518);color:#e6e3dc;box-shadow:inset 0 1px 0 #ffffff1a,0 2px 0 #000}
+.hbtn:active,.pill:active,.pnav:active,.chip:active{transform:translateY(1px);box-shadow:inset 0 1px 0 #ffffff0e,0 1px 0 #000}
+.pill.on,.chip.on,.hbtn.on,.pnav.on{background:linear-gradient(#34343a,#1e1e22);color:#fff;box-shadow:inset 0 0 0 1px #f2efe8,0 2px 0 #000}
+.hbtn.rec,#recBtn{color:#ff6a5a}
+.card{background:linear-gradient(#101013,#0c0c0e);border:0;border-radius:12px;box-shadow:inset 0 0 0 1px #1d1d22,inset 0 2px 6px #000a}
+.oled{background:repeating-linear-gradient(0deg,#0000 0 2px,#00000026 2px 3px),radial-gradient(120% 140% at 30% 0%,#1c1c20,#08080a 70%);border-radius:9px;box-shadow:inset 0 0 0 1px #000,0 0 0 3px #17171b,0 0 0 4px #000}
+.wk{background:linear-gradient(#f3efe6,#cfc8b9);box-shadow:inset 0 -4px 0 #b3ad9e,inset 0 1px 0 #fff}
+.bk{background:linear-gradient(#2b2b30,#0a0a0b);box-shadow:inset 0 1px 0 #ffffff22,0 3px 0 #000}
+nav#tabs{background:linear-gradient(#0d0d10,#08080a)}
+
+/* quick number entry */
+.qnum{position:fixed;z-index:500;width:94px;height:44px;box-sizing:border-box;text-align:center;font:700 22px "Helvetica Neue",Helvetica,Arial,sans-serif;color:#fff;background:#0a0a0c;border:0;border-radius:8px;box-shadow:inset 0 0 0 2px #f2efe8,0 8px 24px #000c;outline:none;-webkit-appearance:none;appearance:none;user-select:text;-webkit-user-select:text}
+/* the rest of the keys: dialog buttons, snapshots, minis, the preset picker */
+.btn,.snap,.pgroup>button{border-color:transparent;border-radius:7px;background:linear-gradient(#222227,#151518);color:#e6e3dc;box-shadow:inset 0 1px 0 #ffffff1a,0 2px 0 #000}
+.btn:active,.snap:active{transform:translateY(1px);box-shadow:inset 0 1px 0 #ffffff0e,0 1px 0 #000}
+.btn.pri{background:linear-gradient(#f3efe6,#d2cbbc);color:#1a1a1d;box-shadow:inset 0 1px 0 #fff,0 2px 0 #7d7666}
+.btn.on,.snap.on,.chip.on,.pill.on{background:linear-gradient(#34343a,#1e1e22)!important;color:#fff!important;box-shadow:inset 0 0 0 1px #f2efe8,0 2px 0 #000!important}
 </style>
 </head>
 <body>
@@ -682,6 +705,21 @@ function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');cle
 var l1=$('#l1'),l2=$('#l2'),l3=$('#l3'),roT=0,presetName='CLOUD';
 function readout(label,text){l2.textContent=T(label)+'  '+text;clearTimeout(roT);roT=setTimeout(function(){l2.textContent=presetName},1400)}
 
+/* Quick number entry: tap a counter, type the value, Enter or tap away to apply, Escape to cancel */
+function quickNum(anchor, cur, min, max, apply) {
+  var r = anchor.getBoundingClientRect(), i = document.createElement('input'), done = false;
+  i.type = 'text'; i.inputMode = 'numeric'; i.setAttribute('pattern', '[0-9]*'); i.value = Math.round(cur); i.className = 'qnum'; i.setAttribute('aria-label', 'Type a value');
+  i.style.left = Math.max(6, Math.min(innerWidth - 100, r.left + r.width / 2 - 47)) + 'px'; i.style.top = Math.max(6, r.top + r.height / 2 - 22) + 'px';
+  document.body.appendChild(i); i.focus(); i.select();
+  function fin(ok) {
+    if (done) return; done = true;
+    var v = parseFloat(String(i.value).replace(',', '.'));
+    if (ok && isFinite(v)) apply(Math.min(max, Math.max(min, Math.round(v))));
+    if (i.parentNode) i.parentNode.removeChild(i);
+  }
+  i.addEventListener('keydown', function (e) { if (e.key === 'Enter') fin(true); else if (e.key === 'Escape') fin(false); e.stopPropagation(); });
+  i.addEventListener('blur', function () { fin(true); });
+}
 /* ---------------- knobs ---------------- */
 function arc(a0,a1,r){
   if(a1-a0<.6)return '';
@@ -729,9 +767,10 @@ function makeKnob(d,opt){
     var dy=sy-e.clientY;if(Math.abs(dy)>6){moved=true;clearTimeout(holdT)}
     setParam(d.k,fromN(d.k,sn+dy/200));
   });
-  el.addEventListener('pointerup',function(){
+  el.addEventListener('pointerup',function(e){
     clearTimeout(holdT);
     if(moved)return;
+    if(d.k==='bpm'){var vr=vv.getBoundingClientRect();if(e.clientY>=vr.top-10&&e.clientY<=vr.bottom+10&&e.clientX>=vr.left-14&&e.clientX<=vr.right+14){quickNum(vv,P[d.k],d.min,d.max,function(v){setParam(d.k,v)});return}}
     var now=performance.now();
     if(now-lastTap<320){setParam(d.k,d.def);lastTap=0}else lastTap=now;
   });

@@ -2,13 +2,11 @@
 import os
 from playwright.sync_api import sync_playwright
 D=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
-os.makedirs(D+'screenshots',exist_ok=True)
-P=(390,844); L=(844,390); T=(820,1180)
-S=[('grain',P,'grain',''),('tone',P,'tone',''),('mod',P,'mod',''),('play',P,'play',''),('seq',P,'seq',''),
-   ('sample',P,'sample',''),('edit',P,'sample',"document.querySelector('#edCard').scrollIntoView()"),
-   ('tutorial',P,'grain',"document.querySelector('#menuBtn').click();document.querySelector('#tourBtn').click()"),('menu',P,'grain',"document.querySelector('#menuBtn').click()"),
-   ('tablet',T,'grain',''),
-   ('landscape',L,'grain',''),('landscape-play',L,'play',''),('landscape-mod',L,'mod',''),('landscape-seq',L,'seq',''),('landscape-edit',L,'sample',"document.querySelector('#edCard').scrollIntoView()")]
+import shutil
+shutil.rmtree(D+'screenshots',ignore_errors=True);os.makedirs(D+'screenshots',exist_ok=True)
+P=(390,844); L=(844,390); T=(820,1180); TL=(1180,820)
+S=[('grain',P,'grain',''),('tone',P,'tone',''),('play',P,'play',''),('sample',P,'sample',''),
+   ('landscape',L,'grain',''),('tablet-portrait',T,'grain',''),('tablet-landscape',TL,'grain','')]
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
     for name,(w,h),tab,js in S:

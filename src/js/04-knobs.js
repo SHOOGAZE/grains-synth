@@ -1,3 +1,18 @@
+/* Quick number entry: tap a counter, type the value, Enter or tap away to apply, Escape to cancel */
+function quickNum(anchor, cur, min, max, apply) {
+  var r = anchor.getBoundingClientRect(), i = document.createElement('input'), done = false;
+  i.type = 'text'; i.inputMode = 'numeric'; i.setAttribute('pattern', '[0-9]*'); i.value = Math.round(cur); i.className = 'qnum'; i.setAttribute('aria-label', 'Type a value');
+  i.style.left = Math.max(6, Math.min(innerWidth - 100, r.left + r.width / 2 - 47)) + 'px'; i.style.top = Math.max(6, r.top + r.height / 2 - 22) + 'px';
+  document.body.appendChild(i); i.focus(); i.select();
+  function fin(ok) {
+    if (done) return; done = true;
+    var v = parseFloat(String(i.value).replace(',', '.'));
+    if (ok && isFinite(v)) apply(Math.min(max, Math.max(min, Math.round(v))));
+    if (i.parentNode) i.parentNode.removeChild(i);
+  }
+  i.addEventListener('keydown', function (e) { if (e.key === 'Enter') fin(true); else if (e.key === 'Escape') fin(false); e.stopPropagation(); });
+  i.addEventListener('blur', function () { fin(true); });
+}
 /* ---------------- knobs ---------------- */
 function arc(a0,a1,r){
   if(a1-a0<.6)return '';
@@ -45,9 +60,10 @@ function makeKnob(d,opt){
     var dy=sy-e.clientY;if(Math.abs(dy)>6){moved=true;clearTimeout(holdT)}
     setParam(d.k,fromN(d.k,sn+dy/200));
   });
-  el.addEventListener('pointerup',function(){
+  el.addEventListener('pointerup',function(e){
     clearTimeout(holdT);
     if(moved)return;
+    if(d.k==='bpm'){var vr=vv.getBoundingClientRect();if(e.clientY>=vr.top-10&&e.clientY<=vr.bottom+10&&e.clientX>=vr.left-14&&e.clientX<=vr.right+14){quickNum(vv,P[d.k],d.min,d.max,function(v){setParam(d.k,v)});return}}
     var now=performance.now();
     if(now-lastTap<320){setParam(d.k,d.def);lastTap=0}else lastTap=now;
   });
