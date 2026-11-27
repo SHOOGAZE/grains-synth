@@ -21,3 +21,15 @@ nav#tabs{background:linear-gradient(#0d0d10,#08080a)}
 .btn:active,.snap:active{transform:translateY(1px);box-shadow:inset 0 1px 0 #ffffff0e,0 1px 0 #000}
 .btn.pri{background:linear-gradient(#f3efe6,#d2cbbc);color:#1a1a1d;box-shadow:inset 0 1px 0 #fff,0 2px 0 #7d7666}
 .btn.on,.snap.on,.chip.on,.pill.on{background:linear-gradient(#34343a,#1e1e22)!important;color:#fff!important;box-shadow:inset 0 0 0 1px #f2efe8,0 2px 0 #000!important}
+.applinks{display:flex;gap:8px}.applinks .btn{flex:1;display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:40px}
+
+/* desktop and wide tablets (landscape, 1200px and up): bigger encoders, a keyboard you can actually play, a play surface that does not swallow the screen */
+@media (orientation:landscape) and (min-width:1200px){
+  #dock .kbd{height:84px}
+  .knob{max-width:80px}.knob svg{max-width:68px}
+  .knob .lbl{font-size:10.5px}.knob .vv{font-size:11.5px}
+  #v-grain .card:has(.knob:nth-child(8)) .kgrid .knob{max-width:120px}
+  #v-grain .card:has(.knob:nth-child(8)) .kgrid .knob svg{max-width:104px}
+  #v-play.on{grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr)}
+  #v-play .knob{max-width:120px}#v-play .knob svg{max-width:104px}
+}

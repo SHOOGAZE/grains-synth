@@ -1,8 +1,10 @@
 # GRAINS
 
-A granular sampler and playable instrument that runs in the browser. One HTML file, no dependencies, built for touch screens (phones and tablets). Works with MIDI controllers too, and installs as an app that runs offline. Member of a design family with [BEHEMOTH](https://shoogaze.github.io/behemoth-synth-/) and [ELEPHANT](https://shoogaze.github.io/elephant-sequencer/).
+A granular sampler and playable instrument that runs in the browser. One HTML file, no dependencies, built for touch screens (phones and tablets). Works with MIDI controllers too, and installs as an app that runs offline.
 
-**Try it:** open [GRAINS](https://shoogaze.github.io/grains-synth/) on your phone and tap the screen to start audio. On an iPhone or iPad use *Share → Add to Home Screen* for a full-screen app.
+**[▶ Open the app](https://shoogaze.github.io/grains-synth/)**  ·  works in the browser, installs to the Home Screen
+
+[ELEPHANT](https://github.com/SHOOGAZE/elephant-sequencer) &nbsp;·&nbsp; [BEHEMOTH](https://github.com/SHOOGAZE/behemoth-synth-) &nbsp;·&nbsp; **GRAINS**
 
 Load or record a sound, then play it as a cloud of tiny grains: freeze it, move through it with your finger, modulate it with two LFOs, run it through an arpeggiator or a 16-step sequencer, and record the result.
 
@@ -82,7 +84,6 @@ Tap the BPM number to type a tempo.
 
 ## Notes and limits
 
-
 - Web MIDI works in Chrome and Edge (desktop and Android). It is not available in iOS Safari, where the MIDI card just says so.
 - Undo / redo covers parameters, the loop region and sample edits, but not LFO, arpeggiator, sequencer or scale settings.
 - Your own samples are not kept after a reload. Presets and settings are saved in the browser.
@@ -131,13 +132,25 @@ Current Chrome, Edge, Safari and Firefox. Web MIDI is available in Chromium-base
 
 ## The family
 
-Three instruments in one black-and-white design, each a single HTML file that runs offline. Open them on the same phone or tablet and add the ones you like to the Home Screen.
+Three instruments in one black-and-white design. Each is a single HTML file that runs offline and answers one question about a track. Open them on the same phone or tablet and add the ones you like to the Home Screen.
 
-| App | What it is | Open | Source |
-| --- | --- | --- | --- |
-| **ELEPHANT** | Pocket sampler groovebox: 16 pads, p-lock sequencer, sampler, FX | [shoogaze.github.io/elephant-sequencer](https://shoogaze.github.io/elephant-sequencer/) | [SHOOGAZE/elephant-sequencer](https://github.com/SHOOGAZE/elephant-sequencer) |
-| **BEHEMOTH** | Wavetable bass synthesizer with a modulation matrix | [shoogaze.github.io/behemoth-synth-](https://shoogaze.github.io/behemoth-synth-/) | [SHOOGAZE/behemoth-synth-](https://github.com/SHOOGAZE/behemoth-synth-) |
-| **GRAINS** | Granular sampler and playable instrument | [shoogaze.github.io/grains-synth](https://shoogaze.github.io/grains-synth/) | [SHOOGAZE/grains-synth](https://github.com/SHOOGAZE/grains-synth) |
+| App | Question | What it does | Live |
+|---|---|---|---|
+| [ELEPHANT](https://github.com/SHOOGAZE/elephant-sequencer) | Where is the beat? | 16 pads, a p-lock sequencer, a sampler and FX | [open](https://shoogaze.github.io/elephant-sequencer/) |
+| [BEHEMOTH](https://github.com/SHOOGAZE/behemoth-synth-) | Where is the bass? | wavetable bass synth with a modulation matrix and a 16-step sequencer | [open](https://shoogaze.github.io/behemoth-synth-/) |
+| **GRAINS** | What is the texture? | granular sampler and playable instrument | [open](https://shoogaze.github.io/grains-synth/) |
+
+### How they link
+
+Each app has a block with buttons that open the other two (≡ menu, Apps). They do not share state; sounds travel between them as plain WAV files. ELEPHANT and GRAINS load audio; BEHEMOTH only records it, so it is a source here, not a target:
+
+| From | To ELEPHANT | To BEHEMOTH | To GRAINS |
+|---|---|---|---|
+| **ELEPHANT** | — | — | WAV or stem export, loaded as a sample |
+| **BEHEMOTH** | REC OUT as a 16-bit WAV, loaded onto a pad | — | REC OUT as a 16-bit WAV, loaded as a sample |
+| **GRAINS** | REC OUT or SAVE WAV, loaded onto a pad | — | — |
+
+BEHEMOTH also saves its sequencer pattern as a `.mid` file. All three take MIDI in, and tapping the BPM counter in any of them types a tempo.
 
 ## License
 

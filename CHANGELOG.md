@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+
+- Desktop and wide tablets in landscape: bigger encoders, a taller keyboard, a play surface that leaves room for the controls.
+
+- Menu block with links to the other two apps of the family.
 - Family skin (black and white): raised keys, recessed cards, dot-matrix glass, milky keyboard; the buttons, snapshots and menus share one key language.
 - Tap the TEMPO value to type a tempo (the dial still drags; double-tap the dial resets).
 - One backdrop behind the whole page.

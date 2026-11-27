@@ -439,6 +439,18 @@ nav#tabs{background:linear-gradient(#0d0d10,#08080a)}
 .btn:active,.snap:active{transform:translateY(1px);box-shadow:inset 0 1px 0 #ffffff0e,0 1px 0 #000}
 .btn.pri{background:linear-gradient(#f3efe6,#d2cbbc);color:#1a1a1d;box-shadow:inset 0 1px 0 #fff,0 2px 0 #7d7666}
 .btn.on,.snap.on,.chip.on,.pill.on{background:linear-gradient(#34343a,#1e1e22)!important;color:#fff!important;box-shadow:inset 0 0 0 1px #f2efe8,0 2px 0 #000!important}
+.applinks{display:flex;gap:8px}.applinks .btn{flex:1;display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:40px}
+
+/* desktop and wide tablets (landscape, 1200px and up): bigger encoders, a keyboard you can actually play, a play surface that does not swallow the screen */
+@media (orientation:landscape) and (min-width:1200px){
+  #dock .kbd{height:84px}
+  .knob{max-width:80px}.knob svg{max-width:68px}
+  .knob .lbl{font-size:10.5px}.knob .vv{font-size:11.5px}
+  #v-grain .card:has(.knob:nth-child(8)) .kgrid .knob{max-width:120px}
+  #v-grain .card:has(.knob:nth-child(8)) .kgrid .knob svg{max-width:104px}
+  #v-play.on{grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr)}
+  #v-play .knob{max-width:120px}#v-play .knob svg{max-width:104px}
+}
 </style>
 </head>
 <body>
@@ -606,6 +618,10 @@ nav#tabs{background:linear-gradient(#0d0d10,#08080a)}
         <div class="lab">Language</div><div class="chips" id="langChips"></div>
         <div class="lab">Tips</div><div class="chips" id="tipsChips"></div>
         <div class="lab">Tutorial</div><button class="btn" id="tourBtn" type="button" style="width:100%">Play tutorial</button>
+      </div>
+      <div class="card">
+        <h3>Apps</h3>
+        <div class="applinks"><a class="btn" href="https://shoogaze.github.io/elephant-sequencer/" target="_blank" rel="noopener">ELEPHANT</a><a class="btn" href="https://shoogaze.github.io/behemoth-synth-/" target="_blank" rel="noopener">BEHEMOTH</a></div>
       </div>
       <div class="card">
         <h3>Display</h3>
@@ -2266,7 +2282,7 @@ var TR=[
  ['Filter','Фильтр'],['Output','Выход'],['Echo','Эхо'],['Space','Пространство'],
  ['Surface','Поверхность'],['Controls','Управление'],['Source','Источник'],['Display','Дисплей'],
  ['About','О приложении'],['Settings','Настройки'],['Language','Язык'],['Tips','Подсказки'],
- ['Tutorial','Туториал'],['Interface','Интерфейс'],['Text size','Размер текста'],['Contrast','Контраст'],
+ ['Tutorial','Туториал'],['Apps','Приложения'],['Interface','Интерфейс'],['Text size','Размер текста'],['Contrast','Контраст'],
  
  ['Normal','Обычный'],['Large','Крупный'],['High','Высокий'],
  ['↶ TAKE','↶ ДУБЛЬ'],['Level','Уровень'],['Simple','Простой'],['Full','Полный'],['Simple interface','Простой интерфейс'],['Full interface','Полный интерфейс'],
